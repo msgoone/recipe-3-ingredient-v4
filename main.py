@@ -1,22 +1,20 @@
-"""Three-ingredient recipe that tastes expensive, one line."""
+"""Truffle-slice impostor: three pantry items, one cold set."""
 
-import os
+from pathlib import Path
 
-LINE = (
-    "Melt 100g dark chocolate, 2 tbsp olive oil, flaky salt; chill "
-    "23 minutes. It sets like the $14 truffle slice the bakery "
-    "swears needs a pastry degree."
+RECIPE = (
+    "Melt 100g dark chocolate, 2 tbsp olive oil, flaky salt; chill 23 minutes. "
+    "It sets like the $14 truffle slice the bakery swears needs a pastry degree."
 )
 
 
-def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    assert "\n" not in LINE
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE)
+def serve() -> str:  # chill, slice, act innocent
+    assert 1 <= len(RECIPE) <= 160, len(RECIPE)
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(RECIPE, encoding="utf-8")
+    return RECIPE
 
 
 if __name__ == "__main__":
-    main()
+    print(serve())
